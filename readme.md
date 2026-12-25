@@ -13,10 +13,3 @@ This repository contains python implementations of several computational geometr
 | :--- | :--- | :--- | :--- | :--- |
 
 ---
-
-<!-- 
-| **Ch 1** | Slow Convex Hull | $O(n^3)$ |  Completed | [`slow_convex_hull.py`](/src/cga/convex_hulls/slow_convex_hull.py) |
-| **Ch 1** | Convex Hull | $O(n \log n)$ |  Completed | [`convex_hull.py`](/src/cga/convex_hulls/convex_hull.py.py) |
-| **Ch 2** | Bentley-Ottmann Intersection | $O((n+k) \log n)$ | WIP | [`find_intersections.py`](/src/cga/line_intersection/find_intersections.py) |
-
---- -->
