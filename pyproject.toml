@@ -1,0 +1,29 @@
+# Filename: pyproject.toml
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "deberg"
+version = "0.1"
+description = "library of computational geometry implementations."
+
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+keywords = ["Scientific", "Mathematics"]
+
+authors = [{ name = "William Bowley", email = "wgrantbowley@gmail.com" }]
+maintainers = [{ name = "William Bowley", email = "wgrantbowley@gmail.com" }]
+
+classifiers = [ 
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Intended Audience :: Developers",
+  "Topic :: Scientific/Engineering",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/deberg"]
