@@ -170,9 +170,9 @@ class TestSpatialRelation(unittest.TestCase):
         self.assertAlmostEqual(r, pi)
 
     def test_point_at_endpoint(self):
-        """ Tests a point on the segment -> 0 degree angle. """
-        r = SpatialRelation(CartesianPoint(0.0, 0.0), self.seg).value
-        self.assertAlmostEqual(r, 0.0)
+        """ Tests a point on the segment -> value error (zero AP vector). """
+        with self.assertRaises(ValueError):
+            SpatialRelation(CartesianPoint(0.0, 0.0), self.seg).value
 
     def test_diagonal_segment(self):
         """ Tests a point diagonal to segment -> 45 degree angle. """
