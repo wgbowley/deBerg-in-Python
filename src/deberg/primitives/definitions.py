@@ -71,7 +71,7 @@ class SpatialSign:
 
     def __repr__(self) -> str:
         """ Custom Representation """
-        return f"SignedRelation({self.value})"
+        return f"Sign({self.value})"
 
 
 @dataclass(slots=True, frozen=True, init=False)
