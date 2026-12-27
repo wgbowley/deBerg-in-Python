@@ -4,7 +4,6 @@
 import unittest
 from math import pi, atan2
 
-    SpatialSign
 from deberg.primitives.definitions import CartesianPoint, CartesianLineSegment
 from deberg.primitives.definitions import SpatialRelation, SpatialSign
 
