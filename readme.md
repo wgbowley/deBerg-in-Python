@@ -9,7 +9,7 @@ This repository contains python implementations of several computational geometr
 
 ### Implementations
 
-| Chapter | Algorithm | Complexity | Status | Link |
-| :--- | :--- | :--- | :--- | :--- |
+| Chapter | Algorithm | Complexity | Status |
+| :--- | :--- | :--- | :--- |
 
 ---

@@ -12,17 +12,15 @@ import sys
 import unittest
 from pathlib import Path
 
+
 # Allow running from repo root: python src/tests/runner.py
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+dir = str(Path(__file__).resolve().parent)
+sys.path.insert(0, dir)
 
 def build_suite() -> unittest.TestSuite:
-    """Discover all tests in the directory containing this file."""
+    """ Discover tests in the directory containing this file. """
     loader = unittest.TestLoader()
-    return loader.discover(
-        start_dir=str(Path(__file__).resolve().parent),
-        pattern="test_*.py",
-        top_level_dir=str(Path(__file__).resolve().parent),
-    )
+    return loader.discover(start_dir=dir, pattern="test_*.py", top_level_dir=dir)
 
 
 def main() -> int:
@@ -30,7 +28,11 @@ def main() -> int:
     suite = build_suite()
     runner = unittest.TextTestRunner(verbosity=2)
     result = runner.run(suite)
-    return 0 if result.wasSuccessful() else 1
+    
+    if result.wasSuccessful():
+        return True
+
+    return False
 
 
 if __name__ == "__main__":
