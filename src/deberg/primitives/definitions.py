@@ -21,6 +21,12 @@ class CartesianLineSegment:
     p1: CartesianPoint
     p2: CartesianPoint
 
+    def __post_init__(self) -> None:
+        """ Ensure the segment has non-zero length """
+        if self.p1 == self.p2:
+            msg = f"CartesianLineSegment requires distinct endpoints, got {self.p1} for both"
+            raise ValueError(msg)
+
     def __repr__(self) -> str:
         """ Custom Representation """
         # Delta across each axis
@@ -39,12 +45,12 @@ class CartesianLineSegment:
 
 
 @dataclass(slots=True, frozen=True, init=False)
-class SignedSpatialRelation:
-    """ Signed Spatial relation between a line segment and a point (-1, 0, 1) """
+class SpatialSign:
+    """ Spatial sign between a line segment and a point (-1, 0, 1) """
     value: int
 
     def __init__(self, p: CartesianPoint, ab: CartesianLineSegment, sigma: float = 1e-9) -> None:
-        """ Constructs the signed relation via the determinant """
+        """ Constructs the spatial sign via the determinant """
         ab_x, ab_y = ab.p2.x - ab.p1.x, ab.p2.y - ab.p1.y
 
         # Computes the determinant via AB & AP
@@ -70,7 +76,7 @@ class SignedSpatialRelation:
 
 @dataclass(slots=True, frozen=True, init=False)
 class SpatialRelation:
-    """ Spatial Relation between a line segment and a point (-pi, pi] """
+    """ Spatial relation between a line segment and a point (-pi, pi] """
     value: float
 
     def __init__(self, p: CartesianPoint, ab: CartesianLineSegment) -> None:
@@ -89,4 +95,3 @@ class SpatialRelation:
     def __repr__(self) -> str:
         """ Custom Representation """
         return f"Relation({self.value})"
-
