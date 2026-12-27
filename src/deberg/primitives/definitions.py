@@ -43,14 +43,24 @@ class SignedSpatialRelation:
     """ Signed Spatial relation between a line segment and a point (-1, 0, 1) """
     value: int
 
-    def __init__(self, p: CartesianPoint, ab: CartesianLineSegment) -> None:
+    def __init__(self, p: CartesianPoint, ab: CartesianLineSegment, sigma: float = 1e-9) -> None:
         """ Constructs the signed relation via the determinant """
-        term1 = (ab.p2.x - ab.p1.x) * (p.y - ab.p1.y)
-        term2 = (ab.p2.y - ab.p1.y) * (p.x - ab.p1.x)
+        ab_x, ab_y = ab.p2.x - ab.p1.x, ab.p2.y - ab.p1.y
+
+        # Computes the determinant via AB & AP
+        term1 = (ab_x) * (p.y - ab.p1.y)
+        term2 = (ab_y) * (p.x - ab.p1.x)
         determinant = term1 - term2
 
-        # NOTE: Numerical Precision (sigma) for a task should be added for numerical noise.
-        relation =  (determinant > 0) - (determinant < 0)
+        # Scales the sigma term via segment length & determines the sign.
+        scale = hypot(ab_x, ab_y) * sigma
+
+        relation = 0
+        if determinant > scale:
+            relation = 1
+        elif determinant < -scale:
+            relation = -1
+
         object.__setattr__(self, "value", relation)
 
     def __repr__(self) -> str:
@@ -65,14 +75,12 @@ class SpatialRelation:
 
     def __init__(self, p: CartesianPoint, ab: CartesianLineSegment) -> None:
         """ Constructs the dataclass value via using the determinant & dot product """
-        term1 = (ab.p2.x - ab.p1.x) * (p.y - ab.p1.y)
-        term2 = (ab.p2.y - ab.p1.y) * (p.x - ab.p1.x)
-        determinant = term1 - term2
+        ab_x, ab_y = ab.p2.x - ab.p1.x, ab.p2.y - ab.p1.y
+        ap_x, ap_y = p.x - ab.p1.x, p.y - ab.p1.y
 
-        # Computes the dot product between AB & AP
-        term1 = (ab.p2.x - ab.p1.x) * (p.x - ab.p1.x)
-        term2 = (ab.p2.y - ab.p1.y) * (p.y - ab.p1.y)
-        dot = term1 + term2
+        # Computes the determinant & dot product between AB & AP
+        determinant = ab_x * ap_y - ab_y * ap_x
+        dot = ab_x * ap_x + ab_y * ap_y
 
         # Computes the angle between AB & AP using arc-tan (-pi, pi]
         angle = atan2(determinant, dot)
