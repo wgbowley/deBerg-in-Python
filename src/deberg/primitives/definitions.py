@@ -1,6 +1,6 @@
 """ Filename: definitions.py """
 
-from math import hypot, atan2
+from math import hypot, atan2, pi
 from dataclasses import dataclass
 
 
@@ -62,10 +62,8 @@ class SpatialSign:
         scale = hypot(ab_x, ab_y) * sigma
 
         relation = 0
-        if determinant > scale:
-            relation = 1
-        elif determinant < -scale:
-            relation = -1
+        if determinant > scale: relation = 1
+        if determinant < -scale: relation = -1
 
         object.__setattr__(self, "value", relation)
 
@@ -84,12 +82,19 @@ class SpatialRelation:
         ab_x, ab_y = ab.p2.x - ab.p1.x, ab.p2.y - ab.p1.y
         ap_x, ap_y = p.x - ab.p1.x, p.y - ab.p1.y
 
+        if ap_x == 0 and ap_y == 0:
+            # Requires a vector to measure against.
+            msg = "SpatialRelation requires a non-zero AP vector"
+            raise ValueError(msg)
+
         # Computes the determinant & dot product between AB & AP
         determinant = ab_x * ap_y - ab_y * ap_x
         dot = ab_x * ap_x + ab_y * ap_y
 
         # Computes the angle between AB & AP using arc-tan (-pi, pi]
         angle = atan2(determinant, dot)
+        if angle == -pi: angle = pi
+
         object.__setattr__(self, "value", angle)
 
     def __repr__(self) -> str:
