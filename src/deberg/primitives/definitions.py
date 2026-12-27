@@ -89,3 +89,4 @@ class SpatialRelation:
     def __repr__(self) -> str:
         """ Custom Representation """
         return f"Relation({self.value})"
+
