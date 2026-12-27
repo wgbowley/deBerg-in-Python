@@ -7,6 +7,8 @@
 
 This repository contains python implementations of several computational geometry algorithms from Mark de Berg et al. They are for teaching the computational methods via no externally imported data structures or algorithms.
 
+---
+
 ### Implementations
 
 | Chapter | Algorithm | Complexity | Status |
